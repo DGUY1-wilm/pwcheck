@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------- stage 1: build
 # Builds a wheel. Build tooling (setuptools, pip caches, source tree) stays in
 # this stage and never reaches the final image.
-FROM python:3.14.11-slim-trixie@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e AS build
+FROM python:3.14.11-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS build
 
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
@@ -16,7 +16,7 @@ COPY src ./src
 RUN pip wheel --no-cache-dir --no-deps --wheel-dir /dist .
 
 # ---------------------------------------------------------------- stage 2: runtime
-FROM python:3.14.11-slim-trixie@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e AS runtime
+FROM python:3.14.11-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
 
 LABEL org.opencontainers.image.title="pwcheck" \
       org.opencontainers.image.description="Password strength checker with HaveIBeenPwned k-anonymity breach lookup" \
